@@ -20,7 +20,7 @@ App active at: https://richarddmorey.github.io/Psych_marking_helper/
 
 **Preview and reset**
 - The **Preview** tab slides out a live preview of exactly what will be copied.
-- **Reset all** (trash icon; Ctrl/Cmd + Shift + R) and per-section clear both show a 10-second **Undo** toast.
+- **Reset all** (trash icon; Ctrl/Cmd + Shift + R) and per-section clear both show a 10-second **Undo** toast. Undo is dismissed immediately when feedback is edited or the template is changed.
 - On narrow screens (under 720px wide) the *How to use* and *Reset all* buttons collapse to just their icons.
 
 **Templates**

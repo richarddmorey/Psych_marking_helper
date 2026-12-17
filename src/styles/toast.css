@@ -29,9 +29,12 @@
 }
 
 .toast.has-action {
-  pointer-events: auto;
   border-radius: 14px;
   padding: 12px 14px 12px 20px;
+}
+
+.toast.show.has-action {
+  pointer-events: auto;
 }
 
 .toast-action {

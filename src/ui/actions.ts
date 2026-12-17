@@ -5,7 +5,7 @@ import { currentDraft, currentTemplate, prefs } from '../state';
 import { saveDrafts, savePrefs, scheduleDraftsSave } from '../storage';
 import { autoGrow, populateTextareasFromDraft, renderSections, sectionTextareas } from './sections';
 import { refreshUI } from './preview';
-import { showToast } from './toast';
+import { dismissActionToast, showToast } from './toast';
 
 export function applyTemplateChrome(): void {
   const template = currentTemplate();
@@ -22,6 +22,7 @@ export function syncTemplateQuery(): void {
 export function switchTemplate(id: string): void {
   if (!isSelectableTemplate(id) || id === prefs.template) return;
 
+  dismissActionToast();
   saveDrafts();
   prefs.template = id;
   savePrefs();
@@ -34,6 +35,7 @@ export function switchTemplate(id: string): void {
 }
 
 export function handleTextareaInput(ta: HTMLTextAreaElement): void {
+  dismissActionToast();
   const sid = ta.dataset.sectionId!;
   const d = currentDraft();
   if (!d.sections[sid]) d.sections[sid] = {};

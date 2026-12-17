@@ -845,9 +845,9 @@ Same shape, scoped to one section's data on the current template. Captures a sna
 
 ### Undo toast
 
-`showToast(message, opts)` accepts `opts.action = { label, onClick }` and `opts.timeout` (defaults to `ui.toastWithActionMs` (10 s) when there is an action, `ui.toastDefaultMs` (2.4 s) otherwise). The toast gains `.has-action` which enables pointer events, adds a rounded-rect shape, and renders a `<button class="toast-action">`.
+`showToast(message, opts)` accepts `opts.action = { label, onClick }` and `opts.timeout` (defaults to `ui.toastWithActionMs` (10 s) when there is an action, `ui.toastDefaultMs` (2.4 s) otherwise). The toast gains `.has-action` which adds a rounded-rect shape and renders a `<button class="toast-action">`. Pointer events are enabled only while the action toast is visible; dismissal removes the button.
 
-Undo resolves `currentDraft()` at click time, not at reset time — if the marker switches template within the undo window, the snapshot is applied to the new template's draft. Acceptable given the 10-second window; see gotcha 22.28.
+Editing any feedback textarea or switching templates immediately dismisses the Undo action, preventing it from overwriting newer work or another template's draft.
 
 ---
 
@@ -1212,7 +1212,7 @@ The state is now two variables — `timerOpen` and `forceTimerTimeout`/`forceClo
 
 ### 22.28 Undo and template switch
 
-`showToast`'s Undo resolves `currentDraft()` at click time, not at reset time.
+Switching templates dismisses any pending Undo action before changing the current draft.
 
 ### 22.29 Draft invalidation is silent
 
